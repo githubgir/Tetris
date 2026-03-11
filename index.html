@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="left-panel">
+      <div class="panel-section">
+        <h2>NEXT</h2>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+      </div>
+      <div class="panel-section">
+        <h2>SCORE</h2>
+        <div id="score">0</div>
+      </div>
+      <div class="panel-section">
+        <h2>LINES</h2>
+        <div id="lines">0</div>
+      </div>
+      <div class="panel-section">
+        <h2>LEVEL</h2>
+        <div id="level">1</div>
+      </div>
+    </div>
+
+    <div id="game-area">
+      <canvas id="game-canvas" width="300" height="600"></canvas>
+      <div id="overlay" class="hidden">
+        <div id="overlay-content">
+          <h1 id="overlay-title">TETRIS</h1>
+          <p id="overlay-msg">Press ENTER or click to start</p>
+          <button id="start-btn">START GAME</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="right-panel">
+      <div class="panel-section">
+        <h2>CONTROLS</h2>
+        <div class="controls-list">
+          <div class="control-item"><span class="key">←→</span><span>Move</span></div>
+          <div class="control-item"><span class="key">↑</span><span>Rotate</span></div>
+          <div class="control-item"><span class="key">↓</span><span>Soft drop</span></div>
+          <div class="control-item"><span class="key">SPC</span><span>Hard drop</span></div>
+          <div class="control-item"><span class="key">P</span><span>Pause</span></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <h2>AI STATUS</h2>
+        <div id="ai-status">
+          <div class="ai-row"><span>Mode:</span><span id="ai-mode">Human</span></div>
+          <div class="ai-row"><span>Gen:</span><span id="ai-gen">-</span></div>
+          <div class="ai-row"><span>Agent:</span><span id="ai-agent">-</span></div>
+          <div class="ai-row"><span>Best:</span><span id="ai-best">-</span></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <h2>AI WEIGHTS</h2>
+        <div id="ai-weights">
+          <div class="weight-row">
+            <span>Height</span>
+            <div class="weight-bar-wrap"><div class="weight-bar" id="w-height"></div></div>
+            <span id="wv-height">-</span>
+          </div>
+          <div class="weight-row">
+            <span>Lines</span>
+            <div class="weight-bar-wrap"><div class="weight-bar" id="w-lines"></div></div>
+            <span id="wv-lines">-</span>
+          </div>
+          <div class="weight-row">
+            <span>Holes</span>
+            <div class="weight-bar-wrap"><div class="weight-bar" id="w-holes"></div></div>
+            <span id="wv-holes">-</span>
+          </div>
+          <div class="weight-row">
+            <span>Bumpy</span>
+            <div class="weight-bar-wrap"><div class="weight-bar" id="w-bumpy"></div></div>
+            <span id="wv-bumpy">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

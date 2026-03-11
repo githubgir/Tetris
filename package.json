@@ -1,0 +1,14 @@
+{
+  "name": "tetris-ai",
+  "version": "1.0.0",
+  "description": "Tetris game with genetic algorithm AI agent using Playwright",
+  "scripts": {
+    "install-browsers": "npx playwright install chromium",
+    "ai": "node ai-agent.js",
+    "ai:fast": "node -e \"process.env.MOVE_DELAY='0'\" ai-agent.js",
+    "start": "npx serve . -p 3000"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}
